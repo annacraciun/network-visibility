@@ -1,19 +1,22 @@
 <template>
     <section class="ip-location-map">
-        <h2>IP Location</h2>
-
-        <p>
-            Latitude: {{ latitude }}
-        </p>
-
-        <p>
-            Longitude: {{ longitude }}
-        </p>
+        <GMapMap
+            :center="center"
+            :zoom="10"
+            map-type-id="terrain"
+            style="width: 100%; height: 400px"
+        >
+            <GMapMarker
+                :position="center"
+            />
+        </GMapMap>
     </section>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
     latitude: {
         type: Number,
         required: true,
@@ -24,4 +27,9 @@ defineProps({
         required: true,
     },
 })
+
+const center = computed(() => ({
+    lat: props.latitude,
+    lng: props.longitude,
+}))
 </script>
