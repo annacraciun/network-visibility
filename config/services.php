@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'ipstack' => [
+        'base_url' => env('IPSTACK_BASE_URL'),
+        'access_key' => env('IPSTACK_ACCESS_KEY'),
+    ],
+
 ];

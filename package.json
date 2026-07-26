@@ -16,6 +16,7 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "@fawmi/vue-google-maps": "^0.9.79",
         "vue": "^3.5.40"
     }
 }
