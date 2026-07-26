@@ -1,10 +1,12 @@
 <template>
-    <section class="ip-location-map">
+    <section
+        class="h-[500px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
+    >
         <GMapMap
             :center="center"
             :zoom="10"
             map-type-id="terrain"
-            style="width: 100%; height: 400px"
+            class="h-full w-full"
         >
             <GMapMarker
                 :position="center"

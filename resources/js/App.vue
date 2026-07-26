@@ -1,32 +1,58 @@
 <template>
-    <main class="ip-explorer">
-        <header class="ip-explorer__header">
-            <h1>Network Visibility</h1>
-            <p>Explore location and network information for an IP address.</p>
-        </header>
+    <main class="min-h-screen bg-gray-100 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+            <header class="mb-8">
+                <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-gray-500">
+                    Network Visibility
+                </p>
 
-        <section class="ip-explorer__content">
-            <IpLookupForm @lookup="handleLookup" />
-            <p v-if="isLoading">
-                Loading...
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                    IP Address Explorer
+                </h1>
+
+                <p class="mt-4 max-w-2xl text-gray-600">
+                    Look up an IP address and explore its approximate
+                    geographic and network information.
+                </p>
+            </header>
+
+            <section class="mb-6">
+                <IpLookupForm @lookup="handleLookup" />
+            </section>
+
+            <p
+                v-if="isLoading"
+                class="mb-6 text-gray-600"
+            >
+                Loading IP information...
             </p>
 
-            <p v-if="errorMessage" role="alert">
+            <p
+                v-if="errorMessage"
+                class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700"
+                role="alert"
+            >
                 {{ errorMessage }}
             </p>
 
-            <IpDetailsCard
+            <section
                 v-if="ipDetails"
-                :details="ipDetails"
-            />
+                class="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]"
+            >
+                <IpDetailsCard
+                    :details="ipDetails"
+                />
 
-            <IpLocationMap
-                v-if="ipDetails?.location?.latitude != null && ipDetails?.location?.longitude != null"
-                :latitude="ipDetails.location.latitude"
-                :longitude="ipDetails.location.longitude"
-            />
-
-        </section>
+                <IpLocationMap
+                    v-if="
+                        ipDetails?.location?.latitude != null &&
+                        ipDetails?.location?.longitude != null
+                    "
+                    :latitude="ipDetails.location.latitude"
+                    :longitude="ipDetails.location.longitude"
+                />
+            </section>
+        </div>
     </main>
 </template>
 
